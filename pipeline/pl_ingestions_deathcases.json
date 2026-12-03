@@ -1,9 +1,9 @@
 {
-	"name": "pipeline1",
+	"name": "pl_ingestions_deathcases",
 	"properties": {
 		"activities": [
 			{
-				"name": "Cases_death",
+				"name": "Copy cases and Death Data",
 				"type": "Copy",
 				"dependsOn": [],
 				"policy": {
