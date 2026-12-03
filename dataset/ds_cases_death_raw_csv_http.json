@@ -2,8 +2,11 @@
 	"name": "ds_cases_death_raw_csv_http",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "cases_deaths",
-			"type": "LinkedServiceReference"
+			"referenceName": "ls_http_opendata_ecdc_europe_eu_fixed",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"sourceBaseURL": "covid19/nationalcasedeath/csv"
+			}
 		},
 		"parameters": {
 			"relativeURL": {
@@ -14,11 +17,7 @@
 		"type": "DelimitedText",
 		"typeProperties": {
 			"location": {
-				"type": "HttpServerLocation",
-				"relativeUrl": {
-					"value": "@dataset().relativeURL",
-					"type": "Expression"
-				}
+				"type": "HttpServerLocation"
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",
