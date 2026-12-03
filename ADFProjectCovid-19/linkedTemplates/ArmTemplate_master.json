@@ -23,6 +23,10 @@
 			"type": "string",
 			"defaultValue": "https://dlcovidreport.dfs.core.windows.net/"
 		},
+		"ls_http_opendata_ecdc_europe_eu_fixed_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://github.com"
+		},
 		"tr_ingest_population_data_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/88d99574-fb5e-4d21-a8a1-8c865af86d28/resourceGroups/ADF-Resource/providers/Microsoft.Storage/storageAccounts/covidadfprojectsa"
@@ -65,6 +69,9 @@
 					},
 					"ls_adls_covidreportdl_properties_typeProperties_url": {
 						"value": "[parameters('ls_adls_covidreportdl_properties_typeProperties_url')]"
+					},
+					"ls_http_opendata_ecdc_europe_eu_fixed_properties_typeProperties_url": {
+						"value": "[parameters('ls_http_opendata_ecdc_europe_eu_fixed_properties_typeProperties_url')]"
 					},
 					"tr_ingest_population_data_properties_typeProperties_scope": {
 						"value": "[parameters('tr_ingest_population_data_properties_typeProperties_scope')]"
