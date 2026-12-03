@@ -11,6 +11,9 @@
 		"ls_adls_covidreportdl_accountKey": {
 			"value": ""
 		},
+		"cases_deaths_properties_typeProperties_url": {
+			"value": "https://raw.githubusercontent.com"
+		},
 		"ls_adls_covidreportdl_properties_typeProperties_url": {
 			"value": "https://dlcovidreport.dfs.core.windows.net/"
 		},
