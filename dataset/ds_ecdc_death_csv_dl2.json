@@ -1,5 +1,5 @@
 {
-	"name": "ds_cases_death_csv_dl2",
+	"name": "ds_ecdc_death_csv_dl2",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "ls_adls_covidreportdl",
