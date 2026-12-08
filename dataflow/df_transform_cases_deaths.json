@@ -19,7 +19,15 @@
 					"name": "CountryLookUp"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_processed_cases_and_deaths",
+						"type": "DatasetReference"
+					},
+					"name": "caseAndDeathSink"
+				}
+			],
 			"transformations": [
 				{
 					"name": "FilterEuropeOnly"
@@ -32,6 +40,9 @@
 				},
 				{
 					"name": "LookupCountry"
+				},
+				{
+					"name": "selectForSink"
 				}
 			],
 			"scriptLines": [
@@ -86,7 +97,34 @@
 				"pivotCounts, CountryLookUp lookup(pivotCounts@country == CountryLookUp@country,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> LookupCountry"
+				"     broadcast: 'auto')~> LookupCountry",
+				"LookupCountry select(mapColumn(",
+				"          country = pivotCounts@country,",
+				"          country_code_2_digit,",
+				"          population = pivotCounts@population,",
+				"          source,",
+				"          country_special,",
+				"          reported_date,",
+				"          daily_count,",
+				"          {countconfirmed cases},",
+				"          countdeaths,",
+				"          country = CountryLookUp@country,",
+				"          country_code_3_digit,",
+				"          continent,",
+				"          population = CountryLookUp@population",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectForSink",
+				"selectForSink sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     partitionFileNames:['cases_death_single_file'],",
+				"     truncate: true,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     partitionBy('hash', 1)) ~> caseAndDeathSink"
 			]
 		}
 	}
