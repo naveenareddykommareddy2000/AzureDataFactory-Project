@@ -1,0 +1,11 @@
+{
+	"name": "ls_hospital_admissions",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobStorage",
+		"typeProperties": {
+			"containerUri": "https://covidadfprojectsa.blob.core.windows.net/hosptialadmissions",
+			"authenticationType": "Anonymous"
+		}
+	}
+}
