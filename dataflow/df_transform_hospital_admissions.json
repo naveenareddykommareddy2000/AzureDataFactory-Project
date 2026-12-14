@@ -42,6 +42,9 @@
 				},
 				{
 					"name": "AggDimDate"
+				},
+				{
+					"name": "JoinWithDate"
 				}
 			],
 			"scriptLines": [
@@ -116,7 +119,12 @@
 				"     disjoint: false) ~> SplitDailyFromWeekly@(Weekly, Daily)",
 				"DimDateSource aggregate(groupBy(ecdc_year_week = year + '-W'+lpad(week_of_year,2,'0')),",
 				"     week_start_date = min(date),",
-				"          week_end_date = max(date)) ~> AggDimDate"
+				"          week_end_date = max(date)) ~> AggDimDate",
+				"SplitDailyFromWeekly@Weekly, AggDimDate join(reported_year_week == ecdc_year_week,",
+				"     joinType:'inner',",
+				"     matchType:'exact',",
+				"     ignoreSpaces: false,",
+				"     broadcast: 'auto')~> JoinWithDate"
 			]
 		}
 	}
